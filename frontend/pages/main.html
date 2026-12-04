@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ фото — Pawfeel</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/main.css">
+
+    <script src="../js/theme.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/main.js" defer></script>
+</head>
+<body>
+
+<header class="header container">
+    <a href="index.html" class="logo">pawfeel<span>•</span></a>
+
+    <nav>
+        <a href="main.html" class="active">Анализ</a>
+        <a href="profile.html">Моя галерея</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="theme-toggle" type="button">☾</button>
+        <button class="btn logout-button" type="button">Выйти</button>
+    </div>
+</header>
+
+<main class="container page">
+
+    <section class="page-heading">
+        <span class="overline">PAWFEEL STUDIO</span>
+
+        <h1>
+            Собаки
+            <em>тоже люди.</em>
+        </h1>
+
+        <p class="muted">
+            Загрузи фотографию собаки, и модель попробует
+            определить её эмоциональное состояние.
+        </p>
+    </section>
+
+    <div class="analysis-grid">
+
+        <!-- Загрузка фотографии -->
+
+        <section class="panel">
+
+            <span class="overline">01 / ЗАГРУЗКА</span>
+            <h2>Выбери фотографию</h2>
+
+            <form
+                id="upload-form"
+                method="POST"
+                enctype="multipart/form-data"
+            >
+
+                <label class="drop-zone" for="dog-photo">
+
+                    <input
+                        id="dog-photo"
+                        name="file"
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                    >
+
+                    <span class="upload-icon">⊹ ࣪ ˖</span>
+
+                    <strong>Перетащи фото сюда</strong>
+
+                    <span class="muted">
+                        или выбери файл на устройстве
+                    </span>
+
+                    <span class="file-hint">
+                        JPG, PNG или WEBP · до 5 МБ
+                    </span>
+
+                    <img id="image-preview" alt="Предпросмотр фотографии" hidden>
+
+                </label>
+
+                <p id="upload-message" class="muted">
+                    Выбирай фото, где хорошо видно мордочку собаки.
+                </p>
+
+                <div class="top-k-control">
+                    <label for="top-k">
+                        Сколько вариантов показать?
+                    </label>
+
+                    <input
+                        type="number"
+                        id="top-k"
+                        name="top_k"
+                        min="1"
+                        max="4"
+                        value="3"
+                    >
+
+                    <small class="muted">
+                        От 1 до 4 вариантов
+                    </small>
+                </div>
+
+                <button id="predict-button" class="btn primary full" type="submit">
+                    Определить эмоцию ↗
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Результат -->
+
+        <section class="panel">
+
+            <span class="overline">02 / РЕЗУЛЬТАТ</span>
+            <h2>Настроение найдено?</h2>
+
+            <div id="result-empty" class="empty-result">
+                <div>੯·̀͡⬮</div>
+                <h3>Здесь появится эмоция</h3>
+                <p class="muted">
+                    Загрузи фотографию слева, чтобы увидеть результат.
+                </p>
+            </div>
+
+            <div id="result-content" hidden>
+
+                <div class="emotion-result">
+
+                    <span id="result-emoji">☀︎</span>
+
+                    <div>
+                        <span class="overline">ПОХОЖЕ, ЭТО</span>
+                        <h2 id="result-title">Счастье</h2>
+                        <span id="result-label">happy</span>
+                    </div>
+
+                    <strong id="result-confidence">0%</strong>
+
+                </div>
+
+                <div class="meter-section">
+                    <div class="meter-heading">
+                        <span>Уверенность модели</span>
+                        <strong id="meter-value">0%</strong>
+                    </div>
+
+                    <div class="meter">
+                        <span id="meter-bar"></span>
+                    </div>
+                </div>
+
+                <div class="top-results">
+                    <h3>Другие варианты</h3>
+                    <div id="top-results-list"></div>
+                </div>
+
+                <div class="result-actions">
+                    <a href="profile.html" class="btn primary">
+                        Моя галерея ↗
+                    </a>
+
+                    <button id="new-photo" class="btn" type="button">
+                        Новое фото
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <p class="muted note">
+        Важно: модель анализирует визуальные признаки фотографии.
+        Её вывод — предположение, а не точное описание чувств собаки (но она все равно лучше чем ты).
+    </p>
+
+</main>
+
+</body>
+</html>

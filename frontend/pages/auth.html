@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход — Pawfeel</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/auth.css">
+
+    <script src="../js/theme.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/auth.js" defer></script>
+</head>
+<body>
+
+<header class="header container">
+    <a href="index.html" class="logo">pawfeel<span>•</span></a>
+    <button class="theme-toggle" type="button">☾</button>
+</header>
+
+<main class="auth-layout container">
+
+    <section class="auth-info">
+        <span class="overline">WELCOME TO PAWFEEL</span>
+
+        <h1>
+            Распознает эмоции собаки.
+            <em>Лучше чем ты.</em>
+        </h1>
+
+        <p>
+            Создай аккаунт, чтобы анализировать фотографии
+            и сохранять историю настроений своего пёселя.
+        </p>
+
+        <div class="auth-dog">ᐡ・ﻌ・ᐡ</div>
+    </section>
+
+    <section class="auth-card">
+
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-mode="login" type="button">
+                Вход
+            </button>
+
+            <button class="auth-tab" data-mode="register" type="button">
+                Регистрация
+            </button>
+        </div>
+
+        <h2 id="auth-title">С возвращением!</h2>
+
+        <p id="auth-subtitle" class="muted">
+            Войди в аккаунт, чтобы продолжить.
+        </p>
+
+        <form id="auth-form">
+
+            <label id="username-field" hidden>
+                Имя пользователя
+                <input
+                    id="username"
+                    type="text"
+                    autocomplete="username"
+                    placeholder="Например, DOG_LOVER_228"
+                >
+            </label>
+
+            <label>
+                Электронная почта
+                <input
+                    id="email"
+                    type="email"
+                    required
+                    autocomplete="email"
+                    placeholder="example@mail.com"
+                >
+            </label>
+
+            <label>
+                Пароль
+                <input
+                    id="password"
+                    type="password"
+                    minlength="8"
+                    required
+                    autocomplete="current-password"
+                    placeholder="Минимум 8 символов"
+                >
+            </label>
+
+            <p id="password-hint" class="muted" hidden>
+                Пароль должен содержать не менее 8 символов.
+            </p>
+
+            <a href="#" id="forgot-link">Забыли пароль?</a>
+
+            <button class="btn primary full" id="auth-submit" type="submit">
+                Войти в аккаунт ↗
+            </button>
+
+            <p id="auth-message" role="status"></p>
+
+        </form>
+
+        <p class="switch-text">
+            <span id="switch-prompt">Впервые здесь?</span>
+
+            <button id="switch-mode" class="text-button" type="button">
+                Создать аккаунт
+            </button>
+        </p>
+
+        <a href="index.html" class="back-link">← На главную</a>
+
+    </section>
+
+</main>
+
+</body>
+</html>

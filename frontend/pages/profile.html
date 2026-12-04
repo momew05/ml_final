@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Моя галерея — Pawfeel</title>
+
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/profile.css">
+
+    <script src="../js/theme.js" defer></script>
+    <script src="../js/api.js" defer></script>
+    <script src="../js/profile.js" defer></script>
+</head>
+<body>
+
+<header class="header container">
+    <a href="index.html" class="logo">pawfeel<span>•</span></a>
+
+    <nav>
+        <a href="main.html">Анализ</a>
+        <a href="profile.html" class="active">Моя галерея</a>
+    </nav>
+
+    <div class="header-actions">
+        <button class="theme-toggle" type="button">☾</button>
+        <button class="btn logout-button" type="button">Выйти</button>
+    </div>
+</header>
+
+<main class="container page">
+
+    <section class="profile-heading">
+        <div>
+            <span class="overline">YOUR PAWFEEL HISTORY</span>
+            <h1>Моя <em>галерея.</em></h1>
+            <p class="muted">
+                Здесь хранятся фотографии и результаты твоих шабак.
+            </p>
+        </div>
+
+        <a href="main.html" class="btn primary">
+            ＋ Новая фоточка
+        </a>
+    </section>
+
+    <section class="gallery-section">
+
+        <div class="gallery-title">
+            <h2>Эмоциональный дневник</h2>
+            <span id="prediction-count" class="muted"></span>
+        </div>
+
+        <p id="gallery-message" class="muted">
+            Загружаем галерею...
+        </p>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+
+    </section>
+
+</main>
+
+</body>
+</html>
